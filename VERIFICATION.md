@@ -51,3 +51,12 @@ Across all recorded attempts: 15 API requests attempted, **14,903 reported token
 
 ## Remaining limits
 Conservative evidence checks do not guarantee complete extraction or correct semantic interpretation. Unknown/missing requirements may still need staff edits. Q02 candidate recall needs improvement before a polished demo. The CLI has explicit safe failures/manual-entry alternative; no Streamlit, document upload, export or deployment work was added.
+
+
+# Phase 2B — Streamlit dashboard (3 December 2026)
+
+- Final automated suite: **99 passed in 2.23s**; all previous 83 retained. Sixteen dashboard/adapter checks cover sample selection, rerun call counts, complete/partial totals, error recovery, credential redaction, Q02 limitation messaging, approval eligibility/acknowledgement and resets after text/sample/quotation changes or reanalysis. Agent calls are mocked only in these tests.
+- Actual local smoke check: Streamlit 1.68.0 started on 127.0.0.1:8501; `/_stcore/health` and `/` returned HTTP 200. Browser displayed the title, synthetic-data notice, enquiry input, disabled empty-input analysis button and initial overview without errors. Approval/result paths exercised by AppTest, not live Gemini in the browser.
+- `pip check`: no broken requirements. `git diff --check`: clean. Supplied data and original backend/agent were not changed.
+- Sandbox initially blocked binding the local port; authorized localhost launch succeeded. No new live Gemini calls were made. Prior live evidence and Q02's missing-candidate limitation remain unchanged.
+- Human approval is session-only and bound to the current revalidated draft; it performs no export, communication, order or reservation. No uploads, PDF export, authentication or deployment added.

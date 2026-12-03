@@ -1,6 +1,23 @@
-# SpareQuote AI — deterministic backend and Gemini agent
+# SpareQuote AI — internal trade quotation dashboard
 
-Phase 2 adds genuine Gemini function calling over the existing Phase 1 backend. Supplied data and QA labels are unchanged. No Streamlit, uploads, exports or deployment.
+Phase 2B adds a local Streamlit operations dashboard over the existing Gemini agent and deterministic backend. Supplied data and QA labels are unchanged. All data is fictional demonstration data.
+
+## Launch the dashboard
+
+From the project directory:
+
+```sh
+.venv/bin/python -m pip install -r requirements-lock.txt
+# First setup only, if catalogue.sqlite3 does not exist:
+.venv/bin/python -m sparequote import-catalogue
+.venv/bin/python -m streamlit run app.py
+```
+
+Open [the local dashboard](http://127.0.0.1:8501). Keep `GEMINI_API_KEY` in the gitignored `.env`. Choose Q01, Q02 or Q04 (or paste synthetic text), click **Analyse enquiry**, inspect the quotation and actual tool activity, then complete the review checkboxes and explicitly approve an eligible draft.
+
+Only the Analyse button calls Gemini. Ordinary reruns and review controls recalculate locally. Every enquiry or verified quotation change clears approval. Partial drafts, unresolved lines and commercial holds block approval; suspicious instructions require separate acknowledgement. Approval is an in-memory browser-session review record; it does not alter the backend's unapproved/export-disabled schema, send anything or reserve stock. Refreshing/closing the session can lose it. Correct unresolved requirements in the enquiry and analyse again; direct line editing is not implemented.
+
+**Verification:** 99 tests passed in 2.23s (83 retained + 16 dashboard checks). Local server health/root returned HTTP 200 and browser rendering was checked. No new live Gemini calls were made during dashboard work. Q02's empty candidate-list limitation remains documented in the UI. No uploads, PDF export, authentication or deployment.
 
 ## Gemini CLI (plain text)
 

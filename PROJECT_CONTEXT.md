@@ -1,6 +1,18 @@
 # SpareQuote AI — project context
 
-## Current phase: Gemini integration
+## Current phase: Streamlit dashboard (Phase 2B)
+
+`app.py` provides a professional local quotation workflow: synthetic sample selector (Q01/Q02/Q04), paste input, explicit analysis, complete/partial totals, matched-product table, extracted source evidence, unresolved questions, actual tool activity and staff approval controls. `sparequote/dashboard.py` is a thin adapter over the unchanged agent/backend. Streamlit 1.68.0 is pinned; `.streamlit/config.toml` uses a restrained light theme, disables telemetry and binds to loopback.
+
+Launch: `.venv/bin/python -m streamlit run app.py`, then http://127.0.0.1:8501. Install the updated requirements-lock.txt first; import the catalogue only if its local database is absent. Existing `.env` credentials are loaded by the agent, never rendered.
+
+Agent calls happen only on an explicit button click. Session state retains the actual result; all review reruns revalidate locally through the existing engine. Approval is a separate session-only staff review record bound to an enquiry/draft fingerprint. Input/sample changes, a new analysis, changed verified output or revoked acknowledgements clear approval. Unresolved/partial/commercial-review cases cannot be approved; suspicious instructions need acknowledgement. Backend approval/export flags stay false, and no fulfilment capability exists.
+
+Actual verification: **99 passed in 2.23s**, including all 83 prior tests and 16 new UI/adapter checks. Streamlit AppTest used mocked agent outputs, never fabricated runtime activity. Local Streamlit server started; health and root returned HTTP 200; browser rendering checked. Initial sandbox port binding was denied; authorized local launch succeeded. No live Gemini calls or additional API tokens consumed this phase.
+
+Limitations: Q02 candidate recall unchanged; human source review remains essential. Approval is not durable, authenticated or an audit log. No direct line editing: correct the enquiry and explicitly reanalyse. No uploads, PDF export, authentication or deployment. Dashboard is ready for manual demonstration testing; stop here.
+
+## Previous phase: Gemini integration (Phase 2A)
 
 Phase 2 reuses the unchanged catalogue, tools, schemas and financial engine. `sparequote/agent.py` adds genuine manual SDK function dispatch, grounded extraction, one bounded correction turn, traces/usage and safe errors. CLI `agent` accepts plain text through stdin or `--text`. Dependencies: google-genai 3.7.0 and python-dotenv 1.2.4, pinned with the complete environment. `.env` is ignored and no credentials are logged. Default model: gemini-3.5-flash-lite; configurable through GEMINI_MODEL.
 
