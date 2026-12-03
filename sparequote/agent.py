@@ -105,11 +105,16 @@ def run_agent(text, catalogue, policy, *, client=None, model=None, max_rounds=6,
             if response.usage_metadata:
                 result["usage"].append(response.usage_metadata.model_dump(mode="json", exclude_none=True))
             if not response.candidates or not response.candidates[0].content:
-                result["error"] = "invalid_response: no model content (possibly blocked)"
+                reason = response.candidates[0].finish_reason if response.candidates else None
+                result["error"] = f"invalid_response: no model content (possibly blocked); finish_reason={getattr(reason, 'value', reason)}"
                 return result
             content = response.candidates[0].content
             calls = [p.function_call for p in content.parts or [] if p.function_call]
-            if not calls or len(result["trace"]) + len(calls) > max_calls:
+            if not calls:
+                reason = response.candidates[0].finish_reason
+                result["error"] = f"invalid_response_or_tool_limit: no function calls returned; finish_reason={getattr(reason, 'value', reason)}"
+                return result
+            if len(result["trace"]) + len(calls) > max_calls:
                 result["error"] = "invalid_response_or_tool_limit"
                 return result
             contents.append(content)  # Preserve provider thought signatures without exposing them.

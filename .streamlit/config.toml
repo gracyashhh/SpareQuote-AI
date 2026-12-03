@@ -1,14 +1,10 @@
+[server]
+maxUploadSize = 2
+
 [theme]
 base = "light"
-primaryColor = "#167369"
-backgroundColor = "#f5f7fa"
-secondaryBackgroundColor = "#eaf0f4"
-textColor = "#172b3a"
+primaryColor = "#0B6B6A"
+backgroundColor = "#F4F7FA"
+secondaryBackgroundColor = "#EAF0F5"
+textColor = "#132433"
 font = "sans serif"
-
-[browser]
-gatherUsageStats = false
-
-[server]
-address = "127.0.0.1"
-headless = true

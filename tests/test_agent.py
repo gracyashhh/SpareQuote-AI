@@ -149,3 +149,15 @@ def test_correction_budget_is_one(catalogue, policy):
     result = run_agent(text, catalogue, policy, client=sdk)
     assert result["status"] == "error" and result["draft"] is None
     assert sdk.models.generate_content.call_count == 3
+
+
+def test_no_function_calls_reports_finish_reason(catalogue, policy):
+    sdk = client(types.GenerateContentResponse(candidates=[types.Candidate(
+        finish_reason=types.FinishReason.STOP,
+        content=types.Content(role="model", parts=[types.Part(text="No tools needed.")]))],
+        usage_metadata=types.GenerateContentResponseUsageMetadata(prompt_token_count=10, candidates_token_count=5)))
+    result = run_agent("Quote 2 x AV-C35-A", catalogue, policy, client=sdk)
+    assert result["api_requests"] == 1
+    assert result["trace"] == []
+    assert result["error"].startswith("invalid_response_or_tool_limit")
+    assert "finish_reason=STOP" in result["error"]
