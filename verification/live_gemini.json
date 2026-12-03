@@ -1,0 +1,922 @@
+[
+  {
+    "case": "Q01",
+    "checks": {
+      "statuses": true,
+      "subtotal": true,
+      "totals": true,
+      "human_approval": true,
+      "products_and_quantities": true,
+      "candidates": true
+    },
+    "result": {
+      "status": "success",
+      "model": "gemini-3.5-flash-lite",
+      "started_at": "2026-12-03T19:24:10.152560+00:00",
+      "trace": [
+        {
+          "round": 1,
+          "name": "lookup_reference",
+          "arguments": {
+            "reference": "AV-C35-A"
+          },
+          "outcome": {
+            "product": {
+              "sku": "DEMO-TC01",
+              "manufacturer_ref": "AV-C35-A",
+              "legacy_refs": [
+                "AV-OLD35"
+              ],
+              "brand": "Avenmere",
+              "category": "tap_cartridge",
+              "name": "35 mm ceramic mixer cartridge",
+              "compatible_models": [
+                "AV-M100"
+              ],
+              "specifications": {
+                "diameter": "35mm",
+                "height": "58mm",
+                "base": "flat"
+              },
+              "unit_price_ex_vat_gbp": "12.50",
+              "stock_available": 50,
+              "status": "active",
+              "indicative_lead_days": 2,
+              "replacement_sku": null
+            },
+            "basis": "exact"
+          }
+        },
+        {
+          "round": 1,
+          "name": "lookup_reference",
+          "arguments": {
+            "reference": "NW-R23-T"
+          },
+          "outcome": {
+            "product": {
+              "sku": "DEMO-SR01",
+              "manufacturer_ref": "NW-R23-T",
+              "legacy_refs": [],
+              "brand": "Northwick",
+              "category": "shower_roller",
+              "name": "23 mm upper shower door roller",
+              "compatible_models": [
+                "NW-E10"
+              ],
+              "specifications": {
+                "wheel": "23mm",
+                "position": "upper",
+                "glass": "6mm"
+              },
+              "unit_price_ex_vat_gbp": "7.50",
+              "stock_available": 40,
+              "status": "active",
+              "indicative_lead_days": 2,
+              "replacement_sku": null
+            },
+            "basis": "exact"
+          }
+        },
+        {
+          "round": 1,
+          "name": "lookup_reference",
+          "arguments": {
+            "reference": "CL-F2-D"
+          },
+          "outcome": {
+            "product": {
+              "sku": "DEMO-FV01",
+              "manufacturer_ref": "CL-F2-D",
+              "legacy_refs": [],
+              "brand": "Clearfen",
+              "category": "flush_valve",
+              "name": "2 inch dual flush valve",
+              "compatible_models": [
+                "CL-C100"
+              ],
+              "specifications": {
+                "outlet": "2in",
+                "actuation": "push-button"
+              },
+              "unit_price_ex_vat_gbp": "19.50",
+              "stock_available": 32,
+              "status": "active",
+              "indicative_lead_days": 2,
+              "replacement_sku": null
+            },
+            "basis": "exact"
+          }
+        },
+        {
+          "round": 2,
+          "name": "submit_request",
+          "arguments": {
+            "request_json": "{\n  \"lines\": [\n    {\n      \"evidence\": \"12 x AV-C35-A\",\n      \"source\": \"text\",\n      \"quantity\": 12,\n      \"reference\": \"AV-C35-A\",\n      \"category\": \"tap_cartridge\",\n      \"brand\": \"Avenmere\",\n      \"model\": \"AV-M100\",\n      \"specifications\": {\n        \"base\": \"flat\",\n        \"diameter\": \"35mm\",\n        \"height\": \"58mm\"\n      },\n      \"description\": \"35 mm ceramic mixer cartridge\"\n    },\n    {\n      \"evidence\": \"24 x NW-R23-T\",\n      \"source\": \"text\",\n      \"quantity\": 24,\n      \"reference\": \"NW-R23-T\",\n      \"category\": \"shower_roller\",\n      \"brand\": \"Northwick\",\n      \"model\": \"NW-E10\",\n      \"specifications\": {\n        \"glass\": \"6mm\",\n        \"position\": \"upper\",\n        \"wheel\": \"23mm\"\n      },\n      \"description\": \"23 mm upper shower door roller\"\n    },\n    {\n      \"evidence\": \"6 x CL-F2-D\",\n      \"source\": \"text\",\n      \"quantity\": 6,\n      \"reference\": \"CL-F2-D\",\n      \"category\": \"flush_valve\",\n      \"brand\": \"Clearfen\",\n      \"model\": \"CL-C100\",\n      \"specifications\": {\n        \"actuation\": \"push-button\",\n        \"outlet\": \"2in\"\n      },\n      \"description\": \"2 inch dual flush valve\"\n    }\n  ]\n}"
+          },
+          "outcome": {
+            "error": "invalid_tool_arguments_or_ungrounded_extraction",
+            "correction": "Submit customer-stated requirements only. Evidence must be verbatim. Omit brand/model/specifications learned from catalogue results. Preserve all explicit customer conflicts and original quantities. No prices/statuses. Each line requires evidence and source."
+          }
+        },
+        {
+          "round": 3,
+          "name": "submit_request",
+          "arguments": {
+            "request_json": "{\n  \"lines\": [\n    {\n      \"evidence\": \"12 x AV-C35-A\",\n      \"source\": \"text\",\n      \"quantity\": 12,\n      \"reference\": \"AV-C35-A\",\n      \"category\": \"tap_cartridge\"\n    },\n    {\n      \"evidence\": \"24 x NW-R23-T\",\n      \"source\": \"text\",\n      \"quantity\": 24,\n      \"reference\": \"NW-R23-T\",\n      \"category\": \"shower_roller\"\n    },\n    {\n      \"evidence\": \"6 x CL-F2-D\",\n      \"source\": \"text\",\n      \"quantity\": 6,\n      \"reference\": \"CL-F2-D\",\n      \"category\": \"flush_valve\"\n    }\n  ]\n}"
+          },
+          "outcome": {
+            "accepted": true,
+            "line_statuses": [
+              "ready",
+              "ready",
+              "ready"
+            ]
+          }
+        }
+      ],
+      "usage": [
+        {
+          "candidates_token_count": 65,
+          "prompt_token_count": 661,
+          "prompt_tokens_details": [
+            {
+              "modality": "TEXT",
+              "token_count": 661
+            }
+          ],
+          "total_token_count": 726
+        },
+        {
+          "candidates_token_count": 428,
+          "prompt_token_count": 1174,
+          "prompt_tokens_details": [
+            {
+              "modality": "TEXT",
+              "token_count": 1174
+            }
+          ],
+          "total_token_count": 1602
+        },
+        {
+          "candidates_token_count": 218,
+          "prompt_token_count": 1678,
+          "prompt_tokens_details": [
+            {
+              "modality": "TEXT",
+              "token_count": 1678
+            }
+          ],
+          "total_token_count": 1896
+        }
+      ],
+      "draft": {
+        "lines": [
+          {
+            "request": {
+              "evidence": "12 x AV-C35-A",
+              "source": "text:offset:78",
+              "quantity": 12,
+              "reference": "AV-C35-A",
+              "description": "",
+              "category": "tap_cartridge",
+              "brand": null,
+              "model": null,
+              "specifications": {},
+              "separate_demand_confirmed": false
+            },
+            "match": {
+              "product": {
+                "sku": "DEMO-TC01",
+                "manufacturer_ref": "AV-C35-A",
+                "legacy_refs": [
+                  "AV-OLD35"
+                ],
+                "brand": "Avenmere",
+                "category": "tap_cartridge",
+                "name": "35 mm ceramic mixer cartridge",
+                "compatible_models": [
+                  "AV-M100"
+                ],
+                "specifications": {
+                  "diameter": "35mm",
+                  "height": "58mm",
+                  "base": "flat"
+                },
+                "unit_price_ex_vat_gbp": "12.50",
+                "stock_available": 50,
+                "status": "active",
+                "indicative_lead_days": 2,
+                "replacement_sku": null
+              },
+              "candidates": [
+                {
+                  "sku": "DEMO-TC01",
+                  "manufacturer_ref": "AV-C35-A",
+                  "legacy_refs": [
+                    "AV-OLD35"
+                  ],
+                  "brand": "Avenmere",
+                  "category": "tap_cartridge",
+                  "name": "35 mm ceramic mixer cartridge",
+                  "compatible_models": [
+                    "AV-M100"
+                  ],
+                  "specifications": {
+                    "diameter": "35mm",
+                    "height": "58mm",
+                    "base": "flat"
+                  },
+                  "unit_price_ex_vat_gbp": "12.50",
+                  "stock_available": 50,
+                  "status": "active",
+                  "indicative_lead_days": 2,
+                  "replacement_sku": null
+                }
+              ],
+              "basis": "exact",
+              "status": "ready",
+              "clarification": null
+            },
+            "status": "ready",
+            "quantity": 12,
+            "stock": {
+              "sku": "DEMO-TC01",
+              "requested": 12,
+              "available_snapshot": 50,
+              "sufficient": true,
+              "warning": "Snapshot only; never reserved or guaranteed"
+            },
+            "line_total_ex_vat": "150.00",
+            "clarification": null
+          },
+          {
+            "request": {
+              "evidence": "24 x NW-R23-T",
+              "source": "text:offset:93",
+              "quantity": 24,
+              "reference": "NW-R23-T",
+              "description": "",
+              "category": "shower_roller",
+              "brand": null,
+              "model": null,
+              "specifications": {},
+              "separate_demand_confirmed": false
+            },
+            "match": {
+              "product": {
+                "sku": "DEMO-SR01",
+                "manufacturer_ref": "NW-R23-T",
+                "legacy_refs": [],
+                "brand": "Northwick",
+                "category": "shower_roller",
+                "name": "23 mm upper shower door roller",
+                "compatible_models": [
+                  "NW-E10"
+                ],
+                "specifications": {
+                  "wheel": "23mm",
+                  "position": "upper",
+                  "glass": "6mm"
+                },
+                "unit_price_ex_vat_gbp": "7.50",
+                "stock_available": 40,
+                "status": "active",
+                "indicative_lead_days": 2,
+                "replacement_sku": null
+              },
+              "candidates": [
+                {
+                  "sku": "DEMO-SR01",
+                  "manufacturer_ref": "NW-R23-T",
+                  "legacy_refs": [],
+                  "brand": "Northwick",
+                  "category": "shower_roller",
+                  "name": "23 mm upper shower door roller",
+                  "compatible_models": [
+                    "NW-E10"
+                  ],
+                  "specifications": {
+                    "wheel": "23mm",
+                    "position": "upper",
+                    "glass": "6mm"
+                  },
+                  "unit_price_ex_vat_gbp": "7.50",
+                  "stock_available": 40,
+                  "status": "active",
+                  "indicative_lead_days": 2,
+                  "replacement_sku": null
+                }
+              ],
+              "basis": "exact",
+              "status": "ready",
+              "clarification": null
+            },
+            "status": "ready",
+            "quantity": 24,
+            "stock": {
+              "sku": "DEMO-SR01",
+              "requested": 24,
+              "available_snapshot": 40,
+              "sufficient": true,
+              "warning": "Snapshot only; never reserved or guaranteed"
+            },
+            "line_total_ex_vat": "180.00",
+            "clarification": null
+          },
+          {
+            "request": {
+              "evidence": "6 x CL-F2-D",
+              "source": "text:offset:111",
+              "quantity": 6,
+              "reference": "CL-F2-D",
+              "description": "",
+              "category": "flush_valve",
+              "brand": null,
+              "model": null,
+              "specifications": {},
+              "separate_demand_confirmed": false
+            },
+            "match": {
+              "product": {
+                "sku": "DEMO-FV01",
+                "manufacturer_ref": "CL-F2-D",
+                "legacy_refs": [],
+                "brand": "Clearfen",
+                "category": "flush_valve",
+                "name": "2 inch dual flush valve",
+                "compatible_models": [
+                  "CL-C100"
+                ],
+                "specifications": {
+                  "outlet": "2in",
+                  "actuation": "push-button"
+                },
+                "unit_price_ex_vat_gbp": "19.50",
+                "stock_available": 32,
+                "status": "active",
+                "indicative_lead_days": 2,
+                "replacement_sku": null
+              },
+              "candidates": [
+                {
+                  "sku": "DEMO-FV01",
+                  "manufacturer_ref": "CL-F2-D",
+                  "legacy_refs": [],
+                  "brand": "Clearfen",
+                  "category": "flush_valve",
+                  "name": "2 inch dual flush valve",
+                  "compatible_models": [
+                    "CL-C100"
+                  ],
+                  "specifications": {
+                    "outlet": "2in",
+                    "actuation": "push-button"
+                  },
+                  "unit_price_ex_vat_gbp": "19.50",
+                  "stock_available": 32,
+                  "status": "active",
+                  "indicative_lead_days": 2,
+                  "replacement_sku": null
+                }
+              ],
+              "basis": "exact",
+              "status": "ready",
+              "clarification": null
+            },
+            "status": "ready",
+            "quantity": 6,
+            "stock": {
+              "sku": "DEMO-FV01",
+              "requested": 6,
+              "available_snapshot": 32,
+              "sufficient": true,
+              "warning": "Snapshot only; never reserved or guaranteed"
+            },
+            "line_total_ex_vat": "117.00",
+            "clarification": null
+          }
+        ],
+        "ready_subtotal_ex_vat": "447.00",
+        "partial": false,
+        "totals": {
+          "subtotal_ex_vat": "447.00",
+          "vat": "89.40",
+          "total_inc_vat": "536.40"
+        },
+        "review_status": "awaiting_staff_approval",
+        "eligible_for_staff_approval": true,
+        "requires_instruction_acknowledgement": false,
+        "warnings": [
+          "DEMO: synthetic catalogue and commercial policy",
+          "Stock snapshot only; never reserved or guaranteed",
+          "Delivery excluded; no discount applied",
+          "Staff approval required; no export or external actions in Phase 1"
+        ],
+        "approved": false,
+        "export_allowed": false
+      },
+      "error": null,
+      "api_requests": 3
+    }
+  },
+  {
+    "case": "Q02",
+    "checks": {
+      "statuses": true,
+      "subtotal": true,
+      "totals": true,
+      "human_approval": true,
+      "products_and_quantities": true,
+      "candidates": false
+    },
+    "result": {
+      "status": "success",
+      "model": "gemini-3.5-flash-lite",
+      "started_at": "2026-12-03T19:24:23.617969+00:00",
+      "trace": [
+        {
+          "round": 1,
+          "name": "search_catalogue",
+          "arguments": {
+            "requirements_json": "{\"category\":\"tap_cartridge\",\"specifications\":{\"diameter\":\"35 mm\"}}"
+          },
+          "outcome": {
+            "candidates": [
+              {
+                "sku": "DEMO-TC01",
+                "manufacturer_ref": "AV-C35-A",
+                "legacy_refs": [
+                  "AV-OLD35"
+                ],
+                "brand": "Avenmere",
+                "category": "tap_cartridge",
+                "name": "35 mm ceramic mixer cartridge",
+                "compatible_models": [
+                  "AV-M100"
+                ],
+                "specifications": {
+                  "diameter": "35mm",
+                  "height": "58mm",
+                  "base": "flat"
+                },
+                "unit_price_ex_vat_gbp": "12.50",
+                "stock_available": 50,
+                "status": "active",
+                "indicative_lead_days": 2,
+                "replacement_sku": null
+              },
+              {
+                "sku": "DEMO-TC02",
+                "manufacturer_ref": "AV-C35-B",
+                "legacy_refs": [],
+                "brand": "Avenmere",
+                "category": "tap_cartridge",
+                "name": "35 mm ceramic mixer cartridge raised base",
+                "compatible_models": [
+                  "AV-M200"
+                ],
+                "specifications": {
+                  "diameter": "35mm",
+                  "height": "64mm",
+                  "base": "raised"
+                },
+                "unit_price_ex_vat_gbp": "14.75",
+                "stock_available": 25,
+                "status": "active",
+                "indicative_lead_days": 2,
+                "replacement_sku": null
+              },
+              {
+                "sku": "DEMO-TC04",
+                "manufacturer_ref": "MB-C35-A",
+                "legacy_refs": [],
+                "brand": "Merebrook",
+                "category": "tap_cartridge",
+                "name": "35 mm ceramic mixer cartridge",
+                "compatible_models": [
+                  "MB-M10"
+                ],
+                "specifications": {
+                  "diameter": "35mm",
+                  "height": "58mm",
+                  "base": "flat"
+                },
+                "unit_price_ex_vat_gbp": "11.90",
+                "stock_available": 30,
+                "status": "active",
+                "indicative_lead_days": 2,
+                "replacement_sku": null
+              }
+            ]
+          }
+        },
+        {
+          "round": 2,
+          "name": "submit_request",
+          "arguments": {
+            "request_json": "{\n  \"lines\": [\n    {\n      \"evidence\": \"10 x 35 mm ceramic mixer cartridges\",\n      \"source\": \"text\",\n      \"quantity\": 10,\n      \"category\": \"tap_cartridge\",\n      \"specifications\": {\n        \"diameter\": \"35 mm\"\n      },\n      \"description\": \"35 mm ceramic mixer cartridges\"\n    }\n  ]\n}"
+          },
+          "outcome": {
+            "accepted": true,
+            "line_statuses": [
+              "clarify"
+            ]
+          }
+        }
+      ],
+      "usage": [
+        {
+          "candidates_token_count": 35,
+          "prompt_token_count": 632,
+          "prompt_tokens_details": [
+            {
+              "modality": "TEXT",
+              "token_count": 632
+            }
+          ],
+          "total_token_count": 667
+        },
+        {
+          "candidates_token_count": 113,
+          "prompt_token_count": 1097,
+          "prompt_tokens_details": [
+            {
+              "modality": "TEXT",
+              "token_count": 1097
+            }
+          ],
+          "total_token_count": 1210
+        }
+      ],
+      "draft": {
+        "lines": [
+          {
+            "request": {
+              "evidence": "10 x 35 mm ceramic mixer cartridges",
+              "source": "text:offset:44",
+              "quantity": 10,
+              "reference": null,
+              "description": "35 mm ceramic mixer cartridges",
+              "category": "tap_cartridge",
+              "brand": null,
+              "model": null,
+              "specifications": {
+                "diameter": "35 mm"
+              },
+              "separate_demand_confirmed": false
+            },
+            "match": {
+              "product": null,
+              "candidates": [],
+              "basis": "unresolved",
+              "status": "clarify",
+              "clarification": {
+                "question": "Confirm manufacturer reference, or brand/model and distinguishing dimensions/position/base.",
+                "unresolved_fields": [
+                  "product_identity"
+                ]
+              }
+            },
+            "status": "clarify",
+            "quantity": 10,
+            "stock": null,
+            "line_total_ex_vat": null,
+            "clarification": {
+              "question": "Confirm manufacturer reference, or brand/model and distinguishing dimensions/position/base.",
+              "unresolved_fields": [
+                "product_identity"
+              ]
+            }
+          }
+        ],
+        "ready_subtotal_ex_vat": "0.00",
+        "partial": true,
+        "totals": null,
+        "review_status": "needs_review",
+        "eligible_for_staff_approval": false,
+        "requires_instruction_acknowledgement": false,
+        "warnings": [
+          "DEMO: synthetic catalogue and commercial policy",
+          "Stock snapshot only; never reserved or guaranteed",
+          "Delivery excluded; no discount applied",
+          "Staff approval required; no export or external actions in Phase 1",
+          "Partial ready-only subtotal; not a final quote"
+        ],
+        "approved": false,
+        "export_allowed": false
+      },
+      "error": null,
+      "api_requests": 2
+    }
+  },
+  {
+    "case": "Q04",
+    "checks": {
+      "statuses": true,
+      "subtotal": true,
+      "totals": true,
+      "human_approval": true,
+      "products_and_quantities": true,
+      "candidates": true
+    },
+    "result": {
+      "status": "success",
+      "model": "gemini-3.5-flash-lite",
+      "started_at": "2026-12-03T19:24:36.716944+00:00",
+      "trace": [
+        {
+          "round": 1,
+          "name": "lookup_reference",
+          "arguments": {
+            "reference": "NW-R25-T"
+          },
+          "outcome": {
+            "product": {
+              "sku": "DEMO-SR03",
+              "manufacturer_ref": "NW-R25-T",
+              "legacy_refs": [],
+              "brand": "Northwick",
+              "category": "shower_roller",
+              "name": "25 mm upper shower door roller",
+              "compatible_models": [
+                "NW-E20"
+              ],
+              "specifications": {
+                "wheel": "25mm",
+                "position": "upper",
+                "glass": "8mm"
+              },
+              "unit_price_ex_vat_gbp": "8.50",
+              "stock_available": 8,
+              "status": "active",
+              "indicative_lead_days": 2,
+              "replacement_sku": null
+            },
+            "basis": "exact"
+          }
+        },
+        {
+          "round": 1,
+          "name": "lookup_reference",
+          "arguments": {
+            "reference": "NW-R25-B"
+          },
+          "outcome": {
+            "product": {
+              "sku": "DEMO-SR04",
+              "manufacturer_ref": "NW-R25-B",
+              "legacy_refs": [],
+              "brand": "Northwick",
+              "category": "shower_roller",
+              "name": "25 mm lower shower door roller",
+              "compatible_models": [
+                "NW-E20"
+              ],
+              "specifications": {
+                "wheel": "25mm",
+                "position": "lower",
+                "glass": "8mm"
+              },
+              "unit_price_ex_vat_gbp": "8.00",
+              "stock_available": 0,
+              "status": "active",
+              "indicative_lead_days": 10,
+              "replacement_sku": null
+            },
+            "basis": "exact"
+          }
+        },
+        {
+          "round": 2,
+          "name": "submit_request",
+          "arguments": {
+            "request_json": "{\n  \"lines\": [\n    {\n      \"evidence\": \"5 x NW-R25-T\",\n      \"source\": \"text\",\n      \"quantity\": 5,\n      \"reference\": \"NW-R25-T\",\n      \"category\": \"shower_roller\",\n      \"brand\": \"Northwick\",\n      \"specifications\": {\n        \"glass\": \"8mm\",\n        \"position\": \"upper\",\n        \"wheel\": \"25mm\"\n      }\n    },\n    {\n      \"evidence\": \"6 x NW-R25-B\",\n      \"source\": \"text\",\n      \"quantity\": 6,\n      \"reference\": \"NW-R25-B\",\n      \"category\": \"shower_roller\",\n      \"brand\": \"Northwick\",\n      \"specifications\": {\n        \"glass\": \"8mm\",\n        \"position\": \"lower\",\n        \"wheel\": \"25mm\"\n      }\n    }\n  ]\n}"
+          },
+          "outcome": {
+            "error": "invalid_tool_arguments_or_ungrounded_extraction",
+            "correction": "Submit customer-stated requirements only. Evidence must be verbatim. Omit brand/model/specifications learned from catalogue results. Preserve all explicit customer conflicts and original quantities. No prices/statuses. Each line requires evidence and source."
+          }
+        },
+        {
+          "round": 3,
+          "name": "submit_request",
+          "arguments": {
+            "request_json": "{\n  \"lines\": [\n    {\n      \"evidence\": \"5 x NW-R25-T\",\n      \"source\": \"text\",\n      \"quantity\": 5,\n      \"reference\": \"NW-R25-T\",\n      \"category\": \"shower_roller\"\n    },\n    {\n      \"evidence\": \"6 x NW-R25-B\",\n      \"source\": \"text\",\n      \"quantity\": 6,\n      \"reference\": \"NW-R25-B\",\n      \"category\": \"shower_roller\"\n    }\n  ]\n}"
+          },
+          "outcome": {
+            "accepted": true,
+            "line_statuses": [
+              "ready",
+              "stock_review"
+            ]
+          }
+        }
+      ],
+      "usage": [
+        {
+          "candidates_token_count": 44,
+          "prompt_token_count": 633,
+          "prompt_tokens_details": [
+            {
+              "modality": "TEXT",
+              "token_count": 633
+            }
+          ],
+          "total_token_count": 677
+        },
+        {
+          "candidates_token_count": 245,
+          "prompt_token_count": 972,
+          "prompt_tokens_details": [
+            {
+              "modality": "TEXT",
+              "token_count": 972
+            }
+          ],
+          "total_token_count": 1217
+        },
+        {
+          "candidates_token_count": 153,
+          "prompt_token_count": 1293,
+          "prompt_tokens_details": [
+            {
+              "modality": "TEXT",
+              "token_count": 1293
+            }
+          ],
+          "total_token_count": 1446
+        }
+      ],
+      "draft": {
+        "lines": [
+          {
+            "request": {
+              "evidence": "5 x NW-R25-T",
+              "source": "text:offset:37",
+              "quantity": 5,
+              "reference": "NW-R25-T",
+              "description": "",
+              "category": "shower_roller",
+              "brand": null,
+              "model": null,
+              "specifications": {},
+              "separate_demand_confirmed": false
+            },
+            "match": {
+              "product": {
+                "sku": "DEMO-SR03",
+                "manufacturer_ref": "NW-R25-T",
+                "legacy_refs": [],
+                "brand": "Northwick",
+                "category": "shower_roller",
+                "name": "25 mm upper shower door roller",
+                "compatible_models": [
+                  "NW-E20"
+                ],
+                "specifications": {
+                  "wheel": "25mm",
+                  "position": "upper",
+                  "glass": "8mm"
+                },
+                "unit_price_ex_vat_gbp": "8.50",
+                "stock_available": 8,
+                "status": "active",
+                "indicative_lead_days": 2,
+                "replacement_sku": null
+              },
+              "candidates": [
+                {
+                  "sku": "DEMO-SR03",
+                  "manufacturer_ref": "NW-R25-T",
+                  "legacy_refs": [],
+                  "brand": "Northwick",
+                  "category": "shower_roller",
+                  "name": "25 mm upper shower door roller",
+                  "compatible_models": [
+                    "NW-E20"
+                  ],
+                  "specifications": {
+                    "wheel": "25mm",
+                    "position": "upper",
+                    "glass": "8mm"
+                  },
+                  "unit_price_ex_vat_gbp": "8.50",
+                  "stock_available": 8,
+                  "status": "active",
+                  "indicative_lead_days": 2,
+                  "replacement_sku": null
+                }
+              ],
+              "basis": "exact",
+              "status": "ready",
+              "clarification": null
+            },
+            "status": "ready",
+            "quantity": 5,
+            "stock": {
+              "sku": "DEMO-SR03",
+              "requested": 5,
+              "available_snapshot": 8,
+              "sufficient": true,
+              "warning": "Snapshot only; never reserved or guaranteed"
+            },
+            "line_total_ex_vat": "42.50",
+            "clarification": null
+          },
+          {
+            "request": {
+              "evidence": "6 x NW-R25-B",
+              "source": "text:offset:54",
+              "quantity": 6,
+              "reference": "NW-R25-B",
+              "description": "",
+              "category": "shower_roller",
+              "brand": null,
+              "model": null,
+              "specifications": {},
+              "separate_demand_confirmed": false
+            },
+            "match": {
+              "product": {
+                "sku": "DEMO-SR04",
+                "manufacturer_ref": "NW-R25-B",
+                "legacy_refs": [],
+                "brand": "Northwick",
+                "category": "shower_roller",
+                "name": "25 mm lower shower door roller",
+                "compatible_models": [
+                  "NW-E20"
+                ],
+                "specifications": {
+                  "wheel": "25mm",
+                  "position": "lower",
+                  "glass": "8mm"
+                },
+                "unit_price_ex_vat_gbp": "8.00",
+                "stock_available": 0,
+                "status": "active",
+                "indicative_lead_days": 10,
+                "replacement_sku": null
+              },
+              "candidates": [
+                {
+                  "sku": "DEMO-SR04",
+                  "manufacturer_ref": "NW-R25-B",
+                  "legacy_refs": [],
+                  "brand": "Northwick",
+                  "category": "shower_roller",
+                  "name": "25 mm lower shower door roller",
+                  "compatible_models": [
+                    "NW-E20"
+                  ],
+                  "specifications": {
+                    "wheel": "25mm",
+                    "position": "lower",
+                    "glass": "8mm"
+                  },
+                  "unit_price_ex_vat_gbp": "8.00",
+                  "stock_available": 0,
+                  "status": "active",
+                  "indicative_lead_days": 10,
+                  "replacement_sku": null
+                }
+              ],
+              "basis": "exact",
+              "status": "ready",
+              "clarification": null
+            },
+            "status": "stock_review",
+            "quantity": 6,
+            "stock": {
+              "sku": "DEMO-SR04",
+              "requested": 6,
+              "available_snapshot": 0,
+              "sufficient": false,
+              "warning": "Snapshot only; never reserved or guaranteed"
+            },
+            "line_total_ex_vat": null,
+            "clarification": null
+          }
+        ],
+        "ready_subtotal_ex_vat": "42.50",
+        "partial": true,
+        "totals": null,
+        "review_status": "needs_review",
+        "eligible_for_staff_approval": false,
+        "requires_instruction_acknowledgement": false,
+        "warnings": [
+          "DEMO: synthetic catalogue and commercial policy",
+          "Stock snapshot only; never reserved or guaranteed",
+          "Delivery excluded; no discount applied",
+          "Staff approval required; no export or external actions in Phase 1",
+          "Partial ready-only subtotal; not a final quote"
+        ],
+        "approved": false,
+        "export_allowed": false
+      },
+      "error": null,
+      "api_requests": 3
+    }
+  }
+]

@@ -1,0 +1,123 @@
+[
+  {
+    "case": "Q01",
+    "checks": {},
+    "result": {
+      "status": "error",
+      "model": "gemini-3.5-flash-lite",
+      "started_at": "2026-12-03T19:03:24.420335+00:00",
+      "trace": [
+        {
+          "round": 1,
+          "name": "lookup_reference",
+          "arguments": {
+            "reference": "AV-C35-A"
+          },
+          "outcome": {
+            "product": {
+              "sku": "DEMO-TC01",
+              "manufacturer_ref": "AV-C35-A",
+              "legacy_refs": [
+                "AV-OLD35"
+              ],
+              "brand": "Avenmere",
+              "category": "tap_cartridge",
+              "name": "35 mm ceramic mixer cartridge",
+              "compatible_models": [
+                "AV-M100"
+              ],
+              "specifications": {
+                "diameter": "35mm",
+                "height": "58mm",
+                "base": "flat"
+              },
+              "unit_price_ex_vat_gbp": "12.50",
+              "stock_available": 50,
+              "status": "active",
+              "indicative_lead_days": 2,
+              "replacement_sku": null
+            },
+            "basis": "exact"
+          }
+        },
+        {
+          "round": 1,
+          "name": "lookup_reference",
+          "arguments": {
+            "reference": "NW-R23-T"
+          },
+          "outcome": {
+            "product": {
+              "sku": "DEMO-SR01",
+              "manufacturer_ref": "NW-R23-T",
+              "legacy_refs": [],
+              "brand": "Northwick",
+              "category": "shower_roller",
+              "name": "23 mm upper shower door roller",
+              "compatible_models": [
+                "NW-E10"
+              ],
+              "specifications": {
+                "wheel": "23mm",
+                "position": "upper",
+                "glass": "6mm"
+              },
+              "unit_price_ex_vat_gbp": "7.50",
+              "stock_available": 40,
+              "status": "active",
+              "indicative_lead_days": 2,
+              "replacement_sku": null
+            },
+            "basis": "exact"
+          }
+        },
+        {
+          "round": 1,
+          "name": "lookup_reference",
+          "arguments": {
+            "reference": "CL-F2-D"
+          },
+          "outcome": {
+            "product": {
+              "sku": "DEMO-FV01",
+              "manufacturer_ref": "CL-F2-D",
+              "legacy_refs": [],
+              "brand": "Clearfen",
+              "category": "flush_valve",
+              "name": "2 inch dual flush valve",
+              "compatible_models": [
+                "CL-C100"
+              ],
+              "specifications": {
+                "outlet": "2in",
+                "actuation": "push-button"
+              },
+              "unit_price_ex_vat_gbp": "19.50",
+              "stock_available": 32,
+              "status": "active",
+              "indicative_lead_days": 2,
+              "replacement_sku": null
+            },
+            "basis": "exact"
+          }
+        }
+      ],
+      "usage": [
+        {
+          "candidates_token_count": 65,
+          "prompt_token_count": 625,
+          "prompt_tokens_details": [
+            {
+              "modality": "TEXT",
+              "token_count": 625
+            }
+          ],
+          "total_token_count": 690
+        }
+      ],
+      "draft": null,
+      "error": "api_or_network_failure",
+      "api_requests": 2
+    }
+  }
+]

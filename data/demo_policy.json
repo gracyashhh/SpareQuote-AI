@@ -1,0 +1,14 @@
+{
+  "synthetic": true,
+  "currency": "GBP",
+  "vat_rate": "0.20",
+  "vat_rounding": "ROUND_HALF_UP on subtotal to 2 decimal places",
+  "price_basis": "fixed illustrative trade unit prices excluding VAT",
+  "discounts": "none applied; any discount request requires staff review",
+  "delivery": "excluded; no delivery promise",
+  "stock": "snapshot only; never reserved or guaranteed",
+  "quantity": "positive integer count of catalogue sale units; hinge sets count as one sale unit; do not convert packs without confirmation",
+  "approval": "all resolved lines and final staff approval required before quote export; partial summary is draft only; no external communications",
+  "replacement": "suggest catalogue replacement but do not substitute automatically",
+  "scope": "UK domestic illustrative quotes only; no actual BSP policies implied"
+}

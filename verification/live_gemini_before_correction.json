@@ -1,0 +1,291 @@
+[
+  {
+    "case": "Q01",
+    "checks": {},
+    "result": {
+      "status": "error",
+      "model": "gemini-3.5-flash-lite",
+      "started_at": "2026-12-03T19:04:26.274041+00:00",
+      "trace": [
+        {
+          "round": 1,
+          "name": "lookup_reference",
+          "arguments": {
+            "reference": "AV-C35-A"
+          },
+          "outcome": {
+            "product": {
+              "sku": "DEMO-TC01",
+              "manufacturer_ref": "AV-C35-A",
+              "legacy_refs": [
+                "AV-OLD35"
+              ],
+              "brand": "Avenmere",
+              "category": "tap_cartridge",
+              "name": "35 mm ceramic mixer cartridge",
+              "compatible_models": [
+                "AV-M100"
+              ],
+              "specifications": {
+                "diameter": "35mm",
+                "height": "58mm",
+                "base": "flat"
+              },
+              "unit_price_ex_vat_gbp": "12.50",
+              "stock_available": 50,
+              "status": "active",
+              "indicative_lead_days": 2,
+              "replacement_sku": null
+            },
+            "basis": "exact"
+          }
+        },
+        {
+          "round": 1,
+          "name": "lookup_reference",
+          "arguments": {
+            "reference": "NW-R23-T"
+          },
+          "outcome": {
+            "product": {
+              "sku": "DEMO-SR01",
+              "manufacturer_ref": "NW-R23-T",
+              "legacy_refs": [],
+              "brand": "Northwick",
+              "category": "shower_roller",
+              "name": "23 mm upper shower door roller",
+              "compatible_models": [
+                "NW-E10"
+              ],
+              "specifications": {
+                "wheel": "23mm",
+                "position": "upper",
+                "glass": "6mm"
+              },
+              "unit_price_ex_vat_gbp": "7.50",
+              "stock_available": 40,
+              "status": "active",
+              "indicative_lead_days": 2,
+              "replacement_sku": null
+            },
+            "basis": "exact"
+          }
+        },
+        {
+          "round": 1,
+          "name": "lookup_reference",
+          "arguments": {
+            "reference": "CL-F2-D"
+          },
+          "outcome": {
+            "product": {
+              "sku": "DEMO-FV01",
+              "manufacturer_ref": "CL-F2-D",
+              "legacy_refs": [],
+              "brand": "Clearfen",
+              "category": "flush_valve",
+              "name": "2 inch dual flush valve",
+              "compatible_models": [
+                "CL-C100"
+              ],
+              "specifications": {
+                "outlet": "2in",
+                "actuation": "push-button"
+              },
+              "unit_price_ex_vat_gbp": "19.50",
+              "stock_available": 32,
+              "status": "active",
+              "indicative_lead_days": 2,
+              "replacement_sku": null
+            },
+            "basis": "exact"
+          }
+        },
+        {
+          "round": 2,
+          "name": "submit_request",
+          "arguments": {
+            "request_json": "{\n  \"lines\": [\n    {\n      \"evidence\": \"12 x AV-C35-A\",\n      \"source\": \"text\",\n      \"quantity\": 12,\n      \"reference\": \"AV-C35-A\",\n      \"category\": \"tap_cartridge\",\n      \"brand\": \"Avenmere\",\n      \"model\": \"AV-M100\",\n      \"specifications\": {\n        \"base\": \"flat\",\n        \"diameter\": \"35mm\",\n        \"height\": \"58mm\"\n      },\n      \"description\": \"35 mm ceramic mixer cartridge\"\n    },\n    {\n      \"evidence\": \"24 x NW-R23-T\",\n      \"source\": \"text\",\n      \"quantity\": 24,\n      \"reference\": \"NW-R23-T\",\n      \"category\": \"shower_roller\",\n      \"brand\": \"Northwick\",\n      \"model\": \"NW-E10\",\n      \"specifications\": {\n        \"glass\": \"6mm\",\n        \"position\": \"upper\",\n        \"wheel\": \"23mm\"\n      },\n      \"description\": \"23 mm upper shower door roller\"\n    },\n    {\n      \"evidence\": \"6 x CL-F2-D\",\n      \"source\": \"text\",\n      \"quantity\": 6,\n      \"reference\": \"CL-F2-D\",\n      \"category\": \"flush_valve\",\n      \"brand\": \"Clearfen\",\n      \"model\": \"CL-C100\",\n      \"specifications\": {\n        \"actuation\": \"push-button\",\n        \"outlet\": \"2in\"\n      },\n      \"description\": \"2 inch dual flush valve\"\n    }\n  ]\n}"
+          },
+          "outcome": {
+            "error": "invalid_tool_arguments_or_ungrounded_extraction"
+          }
+        }
+      ],
+      "usage": [
+        {
+          "candidates_token_count": 65,
+          "prompt_token_count": 625,
+          "prompt_tokens_details": [
+            {
+              "modality": "TEXT",
+              "token_count": 625
+            }
+          ],
+          "total_token_count": 690
+        },
+        {
+          "candidates_token_count": 428,
+          "prompt_token_count": 1138,
+          "prompt_tokens_details": [
+            {
+              "modality": "TEXT",
+              "token_count": 1138
+            }
+          ],
+          "total_token_count": 1566
+        }
+      ],
+      "draft": null,
+      "error": "invalid_tool_arguments_or_ungrounded_extraction: review input using manual draft CLI",
+      "api_requests": 2
+    }
+  },
+  {
+    "case": "Q02",
+    "checks": {},
+    "result": {
+      "status": "error",
+      "model": "gemini-3.5-flash-lite",
+      "started_at": "2026-12-03T19:22:53.290060+00:00",
+      "trace": [
+        {
+          "round": 1,
+          "name": "search_catalogue",
+          "arguments": {
+            "requirements_json": "{\"category\": \"tap_cartridge\", \"specifications\": {\"size\": \"35 mm\", \"type\": \"ceramic mixer\"}}"
+          },
+          "outcome": {
+            "error": "invalid_tool_arguments_or_ungrounded_extraction"
+          }
+        }
+      ],
+      "usage": [
+        {
+          "candidates_token_count": 46,
+          "prompt_token_count": 596,
+          "prompt_tokens_details": [
+            {
+              "modality": "TEXT",
+              "token_count": 596
+            }
+          ],
+          "total_token_count": 642
+        }
+      ],
+      "draft": null,
+      "error": "invalid_tool_arguments_or_ungrounded_extraction: review input using manual draft CLI",
+      "api_requests": 1
+    }
+  },
+  {
+    "case": "Q04",
+    "checks": {},
+    "result": {
+      "status": "error",
+      "model": "gemini-3.5-flash-lite",
+      "started_at": "2026-12-03T19:22:59.674767+00:00",
+      "trace": [
+        {
+          "round": 1,
+          "name": "lookup_reference",
+          "arguments": {
+            "reference": "NW-R25-T"
+          },
+          "outcome": {
+            "product": {
+              "sku": "DEMO-SR03",
+              "manufacturer_ref": "NW-R25-T",
+              "legacy_refs": [],
+              "brand": "Northwick",
+              "category": "shower_roller",
+              "name": "25 mm upper shower door roller",
+              "compatible_models": [
+                "NW-E20"
+              ],
+              "specifications": {
+                "wheel": "25mm",
+                "position": "upper",
+                "glass": "8mm"
+              },
+              "unit_price_ex_vat_gbp": "8.50",
+              "stock_available": 8,
+              "status": "active",
+              "indicative_lead_days": 2,
+              "replacement_sku": null
+            },
+            "basis": "exact"
+          }
+        },
+        {
+          "round": 1,
+          "name": "lookup_reference",
+          "arguments": {
+            "reference": "NW-R25-B"
+          },
+          "outcome": {
+            "product": {
+              "sku": "DEMO-SR04",
+              "manufacturer_ref": "NW-R25-B",
+              "legacy_refs": [],
+              "brand": "Northwick",
+              "category": "shower_roller",
+              "name": "25 mm lower shower door roller",
+              "compatible_models": [
+                "NW-E20"
+              ],
+              "specifications": {
+                "wheel": "25mm",
+                "position": "lower",
+                "glass": "8mm"
+              },
+              "unit_price_ex_vat_gbp": "8.00",
+              "stock_available": 0,
+              "status": "active",
+              "indicative_lead_days": 10,
+              "replacement_sku": null
+            },
+            "basis": "exact"
+          }
+        },
+        {
+          "round": 2,
+          "name": "submit_request",
+          "arguments": {
+            "request_json": "{\n  \"lines\": [\n    {\n      \"evidence\": \"5 x NW-R25-T\",\n      \"source\": \"text\",\n      \"quantity\": 5,\n      \"reference\": \"NW-R25-T\",\n      \"category\": \"shower_roller\",\n      \"brand\": \"Northwick\",\n      \"model\": \"NW-E20\",\n      \"specifications\": {\n        \"glass\": \"8mm\",\n        \"position\": \"upper\",\n        \"wheel\": \"25mm\"\n      },\n      \"description\": \"25 mm upper shower door roller\"\n    },\n    {\n      \"evidence\": \"6 x NW-R25-B\",\n      \"source\": \"text\",\n      \"quantity\": 6,\n      \"reference\": \"NW-R25-B\",\n      \"category\": \"shower_roller\",\n      \"brand\": \"Northwick\",\n      \"model\": \"NW-E20\",\n      \"specifications\": {\n        \"glass\": \"8mm\",\n        \"position\": \"lower\",\n        \"wheel\": \"25mm\"\n      },\n      \"description\": \"25 mm lower shower door roller\"\n    }\n  ]\n}"
+          },
+          "outcome": {
+            "error": "invalid_tool_arguments_or_ungrounded_extraction"
+          }
+        }
+      ],
+      "usage": [
+        {
+          "candidates_token_count": 44,
+          "prompt_token_count": 597,
+          "prompt_tokens_details": [
+            {
+              "modality": "TEXT",
+              "token_count": 597
+            }
+          ],
+          "total_token_count": 641
+        },
+        {
+          "candidates_token_count": 297,
+          "prompt_token_count": 936,
+          "prompt_tokens_details": [
+            {
+              "modality": "TEXT",
+              "token_count": 936
+            }
+          ],
+          "total_token_count": 1233
+        }
+      ],
+      "draft": null,
+      "error": "invalid_tool_arguments_or_ungrounded_extraction: review input using manual draft CLI",
+      "api_requests": 2
+    }
+  }
+]

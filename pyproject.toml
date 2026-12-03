@@ -1,0 +1,9 @@
+[project]
+name = "sparequote"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["pydantic==2.12.5", "google-genai==3.7.0", "python-dotenv==1.2.4"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

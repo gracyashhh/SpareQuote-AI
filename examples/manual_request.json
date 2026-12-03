@@ -1,0 +1,7 @@
+{
+  "lines": [
+    {"source": "manual entry:1", "evidence": "Please quote 12 x AV-C35-A", "reference": "AV-C35-A", "quantity": 12},
+    {"source": "manual entry:2", "evidence": "24 x NW-R23-T", "reference": "NW-R23-T", "quantity": 24},
+    {"source": "manual entry:3", "evidence": "6 x CL-F2-D", "reference": "CL-F2-D", "quantity": 6}
+  ]
+}
