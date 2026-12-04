@@ -469,4 +469,4 @@ def _progress():
 _progress()
 
 st.divider()
-st.caption("© 2026 SpareQuote AI · Created with ❤️ by [Aishwarya Murugappan](https://www.linkedin.com/in/aishwarya-murugappan) · [GitHub](https://github.com/gracyashhh)")
+st.markdown("© 2026 SpareQuote AI · Created with ❤️ by **[Aishwarya Murugappan](https://www.linkedin.com/in/aishwarya-murugappan)** · **[GitHub](https://github.com/gracyashhh)**")
