@@ -23,7 +23,7 @@ st.set_page_config(page_title="SpareQuote AI", page_icon="▦", layout="wide")
 # palette styles native widgets as well as custom elements, so light and
 # dark never mix. The choice is ordinary widget state, so switching themes
 # never touches imports, results or approval.
-st.markdown(css_for((st.session_state.get("appearance") or "Light").lower()),
+st.markdown(css_for((st.session_state.get("appearance") or "Dark").lower()),
             unsafe_allow_html=True)
 
 TEXT_SAMPLES = {
@@ -90,7 +90,7 @@ with st.sidebar:
     st.caption("TRADE OPERATIONS • DEMO")
     st.divider()
     st.info("Fictional demonstration data only. Use synthetic enquiries; no real customer or company records.")
-    st.radio("Appearance", ["Light", "Dark"], key="appearance", horizontal=True,
+    st.radio("Appearance", ["Light", "Dark"], index=1, key="appearance", horizontal=True,
              help="Switches the colour theme only. It never changes your enquiry, results or approval.")
     st.divider()
     st.caption("GBP · Catalogue prices ex VAT\n\n20% illustrative VAT · Delivery excluded\n\nStock is a snapshot, never reserved.")

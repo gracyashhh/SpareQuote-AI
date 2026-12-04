@@ -76,10 +76,10 @@ def progress_text(app):
     return "\n".join(m.value for m in app.markdown if "sq-steps" in m.value)
 
 
-def test_default_theme_is_light_and_switch_is_discoverable(ui):
-    assert ui.radio(key="appearance").value == "Light"
-    assert PALETTES["light"]["BG"] in style_text(ui)
-    assert PALETTES["dark"]["BG"] not in style_text(ui)
+def test_default_theme_is_dark_and_switch_is_discoverable(ui):
+    assert ui.radio(key="appearance").value == "Dark"
+    assert PALETTES["dark"]["BG"] in style_text(ui)
+    assert PALETTES["light"]["BG"] not in style_text(ui)
 
 
 def test_stage_transitions_end_at_review(ui):
@@ -105,14 +105,14 @@ def test_theme_switch_preserves_upload_results_and_approval(ui):
     app.button(key="approve").click().run()
     assert app.session_state.get("approval")
 
-    app.radio(key="appearance").set_value("Dark").run()
+    app.radio(key="appearance").set_value("Light").run()
     assert not app.exception
-    assert PALETTES["dark"]["BG"] in style_text(app)
+    assert PALETTES["light"]["BG"] in style_text(app)
     assert app.session_state.get("approval")            # approval untouched
     assert "import" in app.session_state                # upload untouched
     assert "£168.60" in [m.value for m in app.metric]   # results untouched
     assert any(b.label == "Download approved quotation (CSV)" for b in app.download_button)
 
-    app.radio(key="appearance").set_value("Light").run()
+    app.radio(key="appearance").set_value("Dark").run()
     assert app.session_state.get("approval")
-    assert PALETTES["light"]["BG"] in style_text(app)
+    assert PALETTES["dark"]["BG"] in style_text(app)
