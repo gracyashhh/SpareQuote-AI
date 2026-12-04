@@ -469,4 +469,10 @@ def _progress():
 _progress()
 
 st.divider()
-st.markdown("© 2026 SpareQuote AI · Created with ❤️ by **[Aishwarya Murugappan](https://www.linkedin.com/in/aishwarya-murugappan)** · **[GitHub](https://github.com/gracyashhh)**")
+footer_colour = "#5EEAD4" if st.session_state.get("appearance", "Dark") == "Dark" else "#0B6B6A"
+st.markdown(
+    f'© 2026 SpareQuote AI · Created with ❤️ by '
+    f'<a href="https://www.linkedin.com/in/aishwarya-murugappan" style="color:{footer_colour};font-weight:600;">Aishwarya Murugappan</a>'
+    f' · <a href="https://github.com/gracyashhh" style="color:{footer_colour};font-weight:600;">GitHub</a>',
+    unsafe_allow_html=True
+)
